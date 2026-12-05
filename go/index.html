@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6817233245">
+<title>Pop! JellyPangPang</title>
+<meta property="og:title" content="Pop! JellyPangPang">
+<meta property="og:image" content="https://jellypangpang1231.github.io/og3.png">
+<link rel="icon" href="../favicon.ico?v=1113i">
+<!-- C-1530 게임 QR 이 여는 안내 쪽(방 초대 ?r=, 맵 공유 ?m=). 앱이 깔린 폰은 앱 링크로 이 쪽을 건너뛴다. 11-14 요청 「이 안내 팝업 퀄리티가 되게 낮고 … 다 최신화하거나 랜딩페이지로 연결하거나 해라」 → 랜딩 본 페이지 아트풍으로 새로 꾸밈(시안 A) · 시안 B 는 코드를 복사하고 랜딩으로 넘김 -->
+<style>
+@font-face{font-family:"Fredoka";src:url("../fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#2b1b4a;--ink-soft:#5a4a78;--pink:#ff5fa2;--pink-d:#ee3a84;--cream:#fff7fb;--yellow:#ffd95a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Fredoka",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Maru Gothic ProN","Noto Sans JP","PingFang SC","Noto Sans SC",sans-serif;background:var(--pink-d) linear-gradient(180deg,#ff6dab 0%,#f23d86 62%,#e52f7b 100%) fixed;word-break:keep-all}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg i{position:absolute;width:16px;height:40px;border-radius:9px;opacity:.85;box-shadow:inset -3px -4px 0 rgba(0,0,0,.08),inset 3px 3px 0 rgba(255,255,255,.35)}
+.bg i:nth-child(1){left:14px;top:6%;background:#b98cf0;transform:rotate(-38deg)}
+.bg i:nth-child(2){right:22px;top:4%;background:#7fc4f5;transform:rotate(28deg)}
+.bg i:nth-child(3){left:-5px;top:30%;background:#ffd98a;transform:rotate(52deg)}
+.bg i:nth-child(4){right:-6px;top:41%;background:#fff;transform:rotate(-20deg)}
+.bg i:nth-child(5){left:-6px;top:63%;background:#8fe3b0;transform:rotate(18deg)}
+.bg i:nth-child(6){right:-5px;top:72%;background:#ffb27a;transform:rotate(-48deg)}
+.bg i:nth-child(7){left:-4px;top:91%;background:#fff;transform:rotate(64deg)}
+.bg i:nth-child(8){right:-6px;top:94%;background:#b98cf0;transform:rotate(12deg)}
+main{position:relative;z-index:1;max-width:440px;min-height:100vh;min-height:100svh;margin:0 auto;padding:20px 16px 32px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.hero{display:flex;flex-direction:column;align-items:center;margin:4px 0 0}
+.hero .ic{width:84px;height:84px;border-radius:22px;border:4px solid #fff;box-shadow:0 6px 0 rgba(120,10,70,.3);margin-bottom:8px}
+.hero .logo{display:block;width:min(100%,280px);height:auto;filter:drop-shadow(0 4px 0 rgba(120,10,70,.25))}
+.card{margin-top:14px;padding:22px 18px 20px;border-radius:26px;background:var(--cream);box-shadow:0 8px 0 rgba(120,10,70,.22),0 16px 30px rgba(90,0,50,.22)}
+h1{margin:0 0 14px;font-size:25px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+h1 .em{display:block;font-size:40px;line-height:1;margin-bottom:6px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:3px solid #ffd0e3;border-radius:20px;padding:10px 10px 10px 16px;margin:0 0 16px;box-shadow:inset 0 -4px 0 #ffe7f1}
+.code .cv{text-align:center;min-width:0;flex:1}
+.code small{display:block;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.code span{display:block;font-family:"Fredoka",system-ui,sans-serif;font-size:min(31px,7.2vw);white-space:nowrap;line-height:1.1;letter-spacing:1px;font-weight:600;color:var(--pink-d);direction:ltr}
+.code button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:999px;background:var(--pink-d);color:#fff;font:inherit;font-size:17px;font-weight:800;box-shadow:0 4px 0 #b3225f;cursor:pointer}
+.store{display:inline-block;margin:6px auto 0}
+.sub{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--ink-soft)}.sub b{color:var(--pink-d)}
+.noget{margin-top:18px;padding-top:14px;border-top:2px dashed #ffd0e3}
+.nglbl{font-size:14px;font-weight:800;color:var(--ink-soft)}
+.store img{height:50px;max-width:100%;display:block;margin:0 auto}#play img{height:74px;margin:-12px auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;margin-top:14px;padding:8px 18px;border:0;border-radius:999px;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;line-height:1.2}
+.btn-pink{background:var(--pink-d);color:#fff;box-shadow:0 5px 0 #b3225f}
+.btn-pre{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(120,10,70,.34),inset 0 0 0 2px #ffd0e3}
+.btn-big{min-height:64px;font-size:20px}
+.btn-dark{background:#1b2838;color:#fff;box-shadow:0 5px 0 #0b1118}
+.btn-dark img{height:26px}
+.hint{margin:12px 0 0;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink-soft)}
+.hint b{color:var(--pink-d)}
+.inapp{position:relative;z-index:1;background:var(--yellow);border-radius:20px;padding:12px 14px;margin:0 0 6px;font-size:16px;font-weight:800;box-shadow:0 5px 0 rgba(120,10,70,.25)}
+.inapp .btn{margin-top:10px;min-height:48px;font-size:17px}
+.inapp .hint{margin-top:6px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;background:var(--ink);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+a.home{display:inline-block;align-self:center;margin-top:20px;color:#fff;font-size:15px;font-weight:800;text-decoration:none;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.18)}
+.pcqr{font-size:46px;line-height:1;margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+var KEYS=['name','mapT','roomT','codeL','copied','enter','enterSub','enterSubI','noGame','afterM','afterMi','afterR','afterRi','inapp','inappBtn','inappIos','pc','pc2','steam','bad','home'];
+var T={
+"ko":["터져라 젤리팡팡","친구가 맵을 보냈어요!","친구가 같이 놀자고 해요!","코드","복사했어요!","게임으로 바로 입장","코드도 같이 복사돼요","코드를 복사하고 앱스토어에서 <b>열기</b>를 눌러요","게임이 없으면 받기","깔고 열면 맵이 바로 떠요","게임에서 <b>맵 보관함 → 코드 넣기</b>","깔고 열면 코드가 바로 들어가요","게임에서 <b>친구와 같이 → 코드로 참가</b>","여기선 게임이 안 열릴 수 있어요","다른 브라우저로 열기","오른쪽 위 ⋯ → Safari 로 열기","폰 카메라로 QR 을 찍어요","PC 는 스팀 게임에 코드를 넣어요","스팀에서 보기","코드가 없어요. QR 을 다시 받아요","젤리팡팡 더 보기"],
+"en":["Pop! JellyPangPang","A friend sent you a map!","A friend wants to play!","Code","Copied!","Jump into the game","Your code gets copied too","We copy the code, then tap <b>Open</b> in the App Store","No game yet? Get it","Install, open, and the map pops up","In the game: <b>Map box → Enter code</b>","Install, open, and the code is in","In the game: <b>Play with friends → Join with code</b>","The game may not open in this app","Open in another browser","Tap ⋯ at the top right → Open in Safari","Scan the QR with your phone camera","On PC, type the code in the Steam game","See it on Steam","No code here. Ask for the QR again","More about the game"],
+"ja":["Pop! JellyPangPang","友だちがマップをくれたよ!","友だちがあそぼうって!","コード","コピーしたよ!","ゲームにすぐ入る","コードもいっしょにコピーされるよ","コードをコピーしたら App Store で <b>開く</b> をおしてね","まだ入れてない? ここから","入れてひらくとマップがすぐ出るよ","ゲームで <b>マップばこ → コード入力</b>","入れてひらくとコードが入ってるよ","ゲームで <b>友だちと → コードで参加</b>","このアプリではひらけないことがあるよ","ほかのブラウザでひらく","右上の ⋯ → Safari でひらく","スマホのカメラでQRを読んでね","PCはSteam版にコードを入れてね","Steamで見る","コードがないよ。QRをもう一度もらってね","ゲームをもっと見る"],
+"zh-Hant":["Pop! JellyPangPang","朋友送你一張地圖!","朋友找你一起玩!","代碼","複製好了!","直接進入遊戲","代碼也會一起複製","複製代碼後,在 App Store 點 <b>打開</b>","還沒有遊戲?先下載","安裝後打開,地圖馬上出現","在遊戲裡:<b>地圖盒 → 輸入代碼</b>","安裝後打開,代碼已填好","在遊戲裡:<b>和朋友一起 → 用代碼加入</b>","在這個 App 裡可能打不開遊戲","用其他瀏覽器打開","點右上角 ⋯ → 用 Safari 打開","用手機相機掃 QR","電腦版請在 Steam 遊戲輸入代碼","在 Steam 查看","沒有代碼。請再要一次 QR","了解更多"],
+"zh-Hans":["Pop! JellyPangPang","朋友送你一张地图!","朋友找你一起玩!","代码","复制好了!","直接进入游戏","代码也会一起复制","复制代码后,在 App Store 点 <b>打开</b>","还没有游戏?先下载","安装后打开,地图马上出现","在游戏里:<b>地图盒 → 输入代码</b>","安装后打开,代码已填好","在游戏里:<b>和朋友一起 → 用代码加入</b>","在这个 App 里可能打不开游戏","用其他浏览器打开","点右上角 ⋯ → 用 Safari 打开","用手机相机扫 QR","电脑版请在 Steam 游戏输入代码","在 Steam 查看","没有代码。请再要一次 QR","了解更多"],
+"ru":["Pop! JellyPangPang","Друг прислал карту!","Друг зовёт играть!","Код","Скопировано!","Сразу в игру","Код тоже скопируется","Код скопируется — нажми <b>Открыть</b> в App Store","Нет игры? Скачай","Установи, открой — и карта на месте","В игре: <b>Карты → Ввести код</b>","Установи, открой — код уже введён","В игре: <b>С друзьями → Войти по коду</b>","В этом приложении игра может не открыться","Открыть в другом браузере","Нажми ⋯ вверху справа → Открыть в Safari","Сканируй QR камерой телефона","На ПК введи код в игре в Steam","Открыть в Steam","Кода нет. Попроси QR ещё раз","Об игре"],
+"ar":["Pop! JellyPangPang","صديقك أرسل لك خريطة!","صديقك يدعوك للعب!","الرمز","تم النسخ!","ادخل اللعبة الآن","سيُنسخ الرمز أيضًا","بعد نسخ الرمز اضغط <b>فتح</b> في App Store","ليست لديك اللعبة؟ نزّلها","ثبّتها وافتحها فتظهر الخريطة","في اللعبة: <b>صندوق الخرائط ← إدخال الرمز</b>","ثبّتها وافتحها فيكون الرمز جاهزًا","في اللعبة: <b>اللعب مع الأصدقاء ← الانضمام برمز</b>","قد لا تفتح اللعبة داخل هذا التطبيق","افتح في متصفح آخر","اضغط ⋯ أعلى اليمين ← افتح في Safari","امسح رمز QR بكاميرا الهاتف","على الكمبيوتر أدخل الرمز في نسخة Steam","عرض على Steam","لا يوجد رمز. اطلب QR مرة أخرى","المزيد عن اللعبة"],
+"es":["Pop! JellyPangPang","¡Un amigo te envió un mapa!","¡Un amigo quiere jugar!","Código","¡Copiado!","Entrar al juego","El código también se copia","Copiamos el código y tocas <b>Abrir</b> en la App Store","¿No lo tienes? Descárgalo","Instala, abre y el mapa aparece","En el juego: <b>Caja de mapas → Introducir código</b>","Instala, abre y el código ya está","En el juego: <b>Con amigos → Unirse con código</b>","Puede que el juego no se abra aquí","Abrir en otro navegador","Toca ⋯ arriba a la derecha → Abrir en Safari","Escanea el QR con la cámara del móvil","En PC, escribe el código en la versión de Steam","Ver en Steam","No hay código. Pide el QR otra vez","Más sobre el juego"],
+"fr":["Pop! JellyPangPang","Un ami t’envoie une carte !","Un ami veut jouer !","Code","Copié !","Entrer dans le jeu","Le code est copié aussi","On copie le code, puis touche <b>Ouvrir</b> dans l’App Store","Pas encore le jeu ? Installe-le","Installe, ouvre, et la carte s’affiche","Dans le jeu : <b>Boîte à cartes → Saisir un code</b>","Installe, ouvre, et le code est prêt","Dans le jeu : <b>Avec des amis → Rejoindre avec un code</b>","Le jeu peut ne pas s’ouvrir ici","Ouvrir dans un autre navigateur","Touche ⋯ en haut à droite → Ouvrir dans Safari","Scanne le QR avec l’appareil photo","Sur PC, saisis le code dans la version Steam","Voir sur Steam","Pas de code. Redemande le QR","En savoir plus"],
+"it":["Pop! JellyPangPang","Un amico ti ha mandato una mappa!","Un amico vuole giocare!","Codice","Copiato!","Entra nel gioco","Anche il codice viene copiato","Copiamo il codice, poi tocca <b>Apri</b> nell’App Store","Non ce l’hai? Scaricalo","Installa, apri e la mappa appare","Nel gioco: <b>Scatola mappe → Inserisci codice</b>","Installa, apri e il codice è pronto","Nel gioco: <b>Con gli amici → Entra con codice</b>","Il gioco potrebbe non aprirsi qui","Apri in un altro browser","Tocca ⋯ in alto a destra → Apri in Safari","Inquadra il QR con la fotocamera","Su PC, inserisci il codice nella versione Steam","Vedi su Steam","Nessun codice. Richiedi il QR","Scopri di più"],
+"de":["Pop! JellyPangPang","Ein Freund schickt dir eine Karte!","Ein Freund will spielen!","Code","Kopiert!","Direkt ins Spiel","Der Code wird mitkopiert","Code wird kopiert, dann im App Store auf <b>Öffnen</b> tippen","Noch nicht installiert? Hier laden","Installieren, öffnen – die Karte ist da","Im Spiel: <b>Kartenbox → Code eingeben</b>","Installieren, öffnen – der Code ist drin","Im Spiel: <b>Mit Freunden → Mit Code beitreten</b>","Hier öffnet sich das Spiel evtl. nicht","In anderem Browser öffnen","Oben rechts ⋯ → In Safari öffnen","QR mit der Handykamera scannen","Am PC gib den Code in der Steam-Version ein","Auf Steam ansehen","Kein Code. Hol dir den QR neu","Mehr zum Spiel"],
+"pt":["Pop! JellyPangPang","Um amigo enviou um mapa!","Um amigo quer jogar!","Código","Copiado!","Entrar no jogo","O código também é copiado","Copiamos o código e você toca em <b>Abrir</b> na App Store","Ainda não tem? Baixe aqui","Instale, abra e o mapa aparece","No jogo: <b>Caixa de mapas → Inserir código</b>","Instale, abra e o código já está lá","No jogo: <b>Com amigos → Entrar com código</b>","O jogo pode não abrir aqui","Abrir em outro navegador","Toque em ⋯ no canto superior → Abrir no Safari","Escaneie o QR com a câmera do celular","No PC, digite o código na versão Steam","Ver na Steam","Sem código. Peça o QR de novo","Mais sobre o jogo"],
+"tr":["Pop! JellyPangPang","Bir arkadaşın harita gönderdi!","Bir arkadaşın oynamak istiyor!","Kod","Kopyalandı!","Hemen oyuna gir","Kod da kopyalanır","Kod kopyalanır, App Store’da <b>Aç</b>’a dokun","Oyun yok mu? Buradan indir","Yükle, aç ve harita hemen gelsin","Oyunda: <b>Harita kutusu → Kod gir</b>","Yükle, aç ve kod hazır","Oyunda: <b>Arkadaşlarla → Kodla katıl</b>","Oyun bu uygulamada açılmayabilir","Başka tarayıcıda aç","Sağ üstte ⋯ → Safari’de aç","QR’ı telefon kamerasıyla tara","PC’de kodu Steam sürümüne gir","Steam’de gör","Kod yok. QR’ı yeniden iste","Oyun hakkında daha fazlası"]
+};
+(function(){
+var LANGS=['ko','en','ja','zh-Hant','zh-Hans','ru','ar','es','fr','it','de','pt','tr'];
+function pickLang(){
+  var q=new URLSearchParams(location.search).get('lang'); if(q&&LANGS.indexOf(q)>=0) return q;
+  try{var s=localStorage.getItem('jpp_lang'); if(s&&LANGS.indexOf(s)>=0) return s;}catch(e){}
+  var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
+  for(var i=0;i<ls.length;i++){var l=String(ls[i]||'');
+    if(/^zh/i.test(l)) return /TW|HK|MO|Hant/i.test(l)?'zh-Hant':'zh-Hans';
+    var b=l.slice(0,2).toLowerCase(); if(LANGS.indexOf(b)>=0) return b;}
+  return 'en';
+}
+var LG=pickLang(), S={}; KEYS.forEach(function(k,i){S[k]=(T[LG]||T.en)[i];});
+document.documentElement.lang=LG; if(LG==='ar') document.documentElement.dir='rtl';
+document.title=S.name;
+var Q=new URLSearchParams(location.search);
+var M=(Q.get('m')||'').toUpperCase().replace(/[^A-Z0-9-]/g,''), R=(Q.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(M&&!/^JELLY-[A-Z2-9]{4,5}$/.test(M)) M='';
+if(R&&!/^[A-Z0-9]{3,8}$/.test(R)) R='';
+var KIND=M?'m':(R?'r':''), CODE=M||R;
+var ua=navigator.userAgent||'';
+var isAnd=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&(navigator.maxTouchPoints||0)>1);
+var OS=isAnd?'and':(isIOS?'ios':'pc');
+var IN=/KAKAOTALK/i.test(ua)?'kakao':/Instagram/i.test(ua)?'insta':/FBAN|FBAV|FB_IAB/i.test(ua)?'fb':/\bLine\//i.test(ua)?'line':/NAVER\(inapp|DaumApps|everytimeApp/i.test(ua)?'other':'';
+var PLAY='https://play.google.com/store/apps/details?id=com.jellypangpang.game'+(CODE?'&referrer='+encodeURIComponent('jpp_'+KIND+'='+CODE):'');
+/* 아이폰 앱 주소 체계(1.0.56 에 들어감 · 지휘부 11-14). 지금은 꺼 둠(''): 앱이 없거나 옛 판인 폰에서 Safari 가 '주소가 유효하지 않음' 창을 띄우기 때문. 1.0.56 이 충분히 퍼지면 'jellypangpang://' 로 켜면 단추가 앱을 먼저 열어 보고, 1.6초 안에 안 열리면 앱스토어로 간다 */
+var IOS_SCHEME='';
+var AS='https://apps.apple.com/app/id6817233245', STEAM='https://store.steampowered.com/app/5396440';
+var LOGO={ko:'ko',ja:'ja','zh-Hant':'zh','zh-Hans':'zh',ar:'ar'}[LG]||'en';
+var here=location.host+location.pathname+location.search;
+var INTENT='intent://'+here+'#Intent;scheme=https;package=com.jellypangpang.game;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+var LAND='../?lang='+encodeURIComponent(LG);
+function E(t,c,x){var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+function H(t,c,x){var e=E(t,c); e.innerHTML=x; return e;}
+function toast(x){var t=document.getElementById('toast'); t.textContent=x; t.classList.add('on'); clearTimeout(toast.k); toast.k=setTimeout(function(){t.classList.remove('on');},1800);}
+function copy(done){
+  var ok=function(){toast(S.copied); if(done) setTimeout(done,450);};
+  try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(CODE).then(ok,fb); return; } }catch(e){}
+  fb();
+  function fb(){ try{var i=document.createElement('input'); i.value=CODE; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove();}catch(e){} ok(); }
+}
+var app=document.getElementById('app');
+if(IN && OS!=='pc'){
+  var ib=E('div','inapp'); ib.appendChild(E('div',null,'⚠ '+S.inapp));
+  var ext='';
+  if(IN==='kakao') ext='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);
+  else if(IN==='line') ext=location.href+(location.search?'&':'?')+'openExternalBrowser=1';
+  else if(OS==='and') ext='intent://'+here+'#Intent;scheme=https;package=com.android.chrome;end';
+  if(ext){ var xb=E('a','btn btn-pink',S.inappBtn); xb.href=ext; ib.appendChild(xb); } else ib.appendChild(E('div','hint',S.inappIos));
+  app.appendChild(ib);
+}
+var hero=E('div','hero'); var ic=E('img','ic'); ic.src='../icon-192.png?v=1113i'; ic.alt='';
+var lg=E('img','logo'); lg.src='../logo-'+LOGO+'.webp'; lg.alt=S.name;
+hero.appendChild(ic); hero.appendChild(lg); app.appendChild(hero);
+var card=E('div','card'); app.appendChild(card);
+var h=E('h1'); h.appendChild(E('span','em',CODE?(KIND==='m'?'🗺️':'🎮'):'🤔')); h.appendChild(document.createTextNode(CODE?(KIND==='m'?S.mapT:S.roomT):S.bad)); card.appendChild(h);
+if(CODE){
+  var cb=E('div','code'); var cs=E('div','cv'); cs.appendChild(E('small',null,S.codeL)); cs.appendChild(E('span',null,CODE)); cb.appendChild(cs); card.appendChild(cb);
+}
+function badge(box,href,src,id){var a=E('a','store'); a.href=href; a.id=id; a.rel='noopener'; var im=E('img'); im.src=src; im.alt=id; a.appendChild(im); box.appendChild(a); return a;}
+function copySync(){ try{var i=document.createElement('input'); i.value=CODE; i.setAttribute('readonly',''); document.body.appendChild(i); i.select(); i.setSelectionRange(0,99); document.execCommand('copy'); i.remove();}catch(e){} try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(CODE).catch(function(){}); }catch(e){} }
+var OPEN=CODE?INTENT:'intent://'+location.host+'/go/#Intent;scheme=https;package=com.jellypangpang.game;S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+if(OS==='and'||OS==='ios'){
+  /* ① 게임으로 바로 입장 = 코드 복사 + 앱 열기. 안드로이드는 intent(없으면 referrer 실은 플레이로), 아이폰은 앱 스킴이 없고 같은 도메인 유니버설 링크는 Safari 가 안 넘기므로 앱스토어 쪽(깔려 있으면 '열기')으로 */
+  var go=E('a','btn btn-pink btn-big','▶ '+S.enter); go.id='enter';
+  go.href=OS==='and'?OPEN:AS; go.rel='noopener';
+  go.onclick=function(ev){ if(CODE){ ev.preventDefault(); copySync(); toast(S.copied); var u=go.href;
+    if(OS==='ios'&&IOS_SCHEME){ setTimeout(function(){ location.href=IOS_SCHEME+'go?'+KIND+'='+encodeURIComponent(CODE); setTimeout(function(){ if(!document.hidden) location.href=AS; },1600); },350); return; }
+    setTimeout(function(){location.href=u;},350); } };
+  card.appendChild(go);
+  if(CODE) card.appendChild(H('p','sub',OS==='and'?S.enterSub:S.enterSubI));
+  /* ② 게임이 없으면 받기 = 기기 스토어 배지(작게) */
+  var ng=E('div','noget'); ng.appendChild(E('div','nglbl',S.noGame));
+  if(OS==='and') badge(ng,PLAY,'../badges/gp-'+LG+'.png','play'); else badge(ng,AS,'../badges/as-'+LG+'.svg','appstore');
+  card.appendChild(ng);
+  if(CODE) card.appendChild(H('p','hint',OS==='and'?(KIND==='m'?S.afterM:S.afterR):(KIND==='m'?S.afterMi:S.afterRi)));
+  /* ④ 안드로이드는 페이지가 열리면 한 번 앱 열기를 스스로 시도(깔려 있으면 바로 게임, 아니면 referrer 실은 플레이). 인앱 브라우저는 시도 안 함. 뒤로 와서 다시 돌지 않게 코드마다 한 번 */
+  if(OS==='and' && !IN && CODE){
+    var key='jpp_go_try_'+KIND+CODE, tried=false;
+    try{ tried=!!sessionStorage.getItem(key); sessionStorage.setItem(key,'1'); }catch(e){ tried=true; }
+    if(!tried) setTimeout(function(){ if(!document.hidden) location.href=OPEN; },250);
+  }
+}else{
+  card.appendChild(E('div','pcqr','📱'));
+  card.appendChild(E('p','hint',S.pc));
+  if(CODE) card.appendChild(E('p','hint',S.pc2));
+  var st=E('a','btn btn-dark'); st.href=STEAM; st.rel='noopener'; var si=E('img'); si.src='../badges/steam-inv.png'; si.alt='Steam'; st.appendChild(si); card.appendChild(st);
+}
+var hm=E('a','home',S.home+(LG==='ar'?' ←':' →')); hm.href=LAND; app.appendChild(hm);
+})();
+</script>
+</body>
+</html>
