@@ -996,52 +996,56 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
         if (os === 'android' || os === 'ios' || os === 'pc') { isIOS = os === 'ios'; isAndroid = os === 'android'; } } catch (e) {}
 
   /* 맨 위 영상 — 무음 자동 재생·반복. 움직임 줄이기를 켠 기기에서는 멈춘 그림으로 두고, 자동 재생이 막힌 기기(절전 모드)에서는 재생 단추를 보인다.
-     소리 단추(오른쪽 위) — 꺼진 채 시작하고, 누르면 켜진다. 다른 탭으로 가면 끈다.
-     소리는 영상에서 따로 뺀 8마디 고리(hero-loop.m4a)를 웹 오디오로 틈 없이 반복한다(<video loop> 는 이음매에서 끊긴다 — mk_loop.py).
-     영상은 그 소리 시계를 따라간다(0.2초 넘게 벌어지면 맞춘다). 웹 오디오가 안 되거나 아이폰이면 영상 자체의 소리 트랙을 켠다(예비). */
+     소리 단추(오른쪽 위) — 꺼진 채 시작하고, 누르면 게임에 든 크리스마스 곡(기쁘다 구주 오셨네 · 우리 편곡 · xmas-loop.mp3)이 반복된다. 다시 누르거나 다른 탭으로 가면 끈다.
+     영상은 늘 음소거(곡과 겹치지 않음). 파일은 앞 0.5초·뒤 0.5초 이어 붙인 91.2초 고리라 웹 오디오 loopStart/loopEnd 로 틈 없이 돈다.
+     아이폰·아이패드는 무음 스위치가 웹 오디오를 막으므로 audioSession 'playback'(사파리 16.4+)을 걸고, 그게 없으면 <audio loop> 로 낸다. 모두 누르는 순간 안에서 시작한다. */
   try {
     var v = $('reel'), sb = $('snd');
     if (v) {
       var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (still) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }
       else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); }
-      var AC = window.AudioContext || window.webkitAudioContext, LEAD = 0.5, D = 8 * (60 / 140 * 4);
-      var ctx = null, gain = null, buf = null, node = null, t0 = 0, mode = '', loading = false;
+      var SRC = 'xmas-loop.mp3?v=1207x', AC = window.AudioContext || window.webkitAudioContext, LEAD = 0.5, D = 91.2, VOL = 0.8;
+      var ctx = null, gain = null, buf = null, node = null, el = null, t0 = 0, mode = '', loading = false;
+      var hasSess = !!(navigator.audioSession && 'type' in navigator.audioSession);
       var paint = function () { var t = T[lang] || T.en; sb.setAttribute('aria-pressed', sndIsOn ? 'true' : 'false'); sb.setAttribute('aria-label', sndIsOn ? t.sndOff : t.sndOn); };
       var stopNode = function () { if (node) { try { node.stop(); } catch (e) {} try { node.disconnect(); } catch (e) {} node = null; } };
-      var startNode = function () {
-        stopNode();
-        node = ctx.createBufferSource(); node.buffer = buf; node.loop = true; node.loopStart = LEAD; node.loopEnd = LEAD + D; node.connect(gain);
-        var p = ((v.currentTime || 0) % D + D) % D; t0 = ctx.currentTime - p; node.start(0, LEAD + p);
+      var viaEl = function () {                     // 예비: <audio loop>(이음매에 아주 짧은 틈이 남을 수 있다)
+        mode = 'el'; stopNode();
+        if (!el) { el = new Audio(SRC); el.loop = true; el.preload = 'auto'; }
+        el.volume = VOL; var p = el.play(); if (p && p.catch) p.catch(function () { off(); });
       };
-      var viaVideo = function () { mode = 'video'; stopNode(); v.muted = false; v.volume = 1; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function () { off(); }); };
       var on = function () {
-        sndIsOn = true; paint();
-        if (!AC || isIOS) return viaVideo();          // 아이폰·아이패드: 무음 스위치가 웹 오디오를 막는다 → 영상 소리 트랙(이음매 틈은 남는다)
+        sndIsOn = true; paint(); v.muted = true;
+        if (!AC || (isIOS && !hasSess)) return viaEl();
         try {
+          if (hasSess) navigator.audioSession.type = 'playback';
           if (!ctx) { ctx = new AC(); gain = ctx.createGain(); gain.connect(ctx.destination); }
           if (ctx.resume) ctx.resume();
-        } catch (e) { return viaVideo(); }
-        var go = function () { if (!sndIsOn) return; mode = 'wa'; v.muted = true; gain.gain.value = 1; startNode(); if (v.paused) { var p3 = v.play(); if (p3 && p3.catch) p3.catch(function () {}); } };
+        } catch (e) { return viaEl(); }
+        var go = function () {
+          if (!sndIsOn) return; mode = 'wa'; gain.gain.value = VOL; stopNode();
+          node = ctx.createBufferSource(); node.buffer = buf; node.loop = true; node.loopStart = LEAD; node.loopEnd = LEAD + D; node.connect(gain);
+          t0 = ctx.currentTime; node.start(0, LEAD);
+        };
         if (buf) return go();
         if (loading) return;
         loading = true;
-        fetch('hero-loop.m4a?v=1118w').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+        fetch(SRC).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
           .then(function (ab) { return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); }); })
           .then(function (b) { buf = b; loading = false; go(); })
-          .catch(function () { loading = false; if (sndIsOn) viaVideo(); });
+          .catch(function () { loading = false; if (sndIsOn) viaEl(); });
       };
-      var off = function () { sndIsOn = false; stopNode(); v.muted = true; mode = ''; if (ctx && ctx.suspend) { try { ctx.suspend(); } catch (e) {} } paint(); };
-      var sync = function () {                      // 영상이 소리를 따라간다
-        if (mode !== 'wa' || !node || !v.duration) return;
-        var p = (((ctx.currentTime - t0) % D) + D) % D, d = (((v.currentTime - p) % D) + D + D / 2) % D - D / 2;
-        if (Math.abs(d) > 0.2) { try { v.currentTime = Math.min(p + 0.06, v.duration - 0.05); } catch (e) {} }
+      var off = function () {
+        sndIsOn = false; stopNode(); mode = '';
+        if (el) { try { el.pause(); } catch (e) {} }
+        if (ctx && ctx.suspend) { try { ctx.suspend(); } catch (e) {} }
+        paint();
       };
       if (sb) {
         sb.addEventListener('click', function () { if (sndIsOn) off(); else on(); });
-        v.addEventListener('timeupdate', sync);
         document.addEventListener('visibilitychange', function () { if (document.hidden && sndIsOn) off(); });
-        window.__snd = function () { return { on: sndIsOn, mode: mode, state: ctx ? ctx.state : '', pos: ctx && node ? +((((ctx.currentTime - t0) % D) + D) % D).toFixed(3) : -1, vt: +v.currentTime.toFixed(3), loop: D, muted: v.muted }; };
+        window.__snd = function () { return { on: sndIsOn, mode: mode, state: ctx ? ctx.state : '', pos: mode === 'wa' && node ? +(((ctx.currentTime - t0) % D + D) % D).toFixed(3) : el ? +el.currentTime.toFixed(3) : -1, paused: el ? el.paused : null, loop: D, muted: v.muted }; };
       }
     }
   } catch (e) {}
