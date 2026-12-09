@@ -676,7 +676,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     <div class="sech"><h2 id="oH" data-i="oH">JellyPangPang at a glance</h2>
     <p data-i="oP">Trap them with jelly bombs and pop! Battle up to 6 online in real time.</p></div>
     <section class="trl" aria-label="Trailer"><!-- [c1555] 새 트레일러 16:9(무음 · 한국어는 ko 판, 나머지는 en 판) — 맨 위 4:3 영상은 그대로 -->
-      <video id="trl" muted loop playsinline preload="none" poster="trailer-en.jpg?v=1120t" width="960" height="540" aria-label="Pop! JellyPangPang"><source src="trailer-en.mp4?v=1120t" type="video/mp4"></video>
+      <video id="trl" muted loop playsinline preload="none" poster="trailer-en.jpg?v=1210d" width="960" height="540" aria-label="Pop! JellyPangPang"><source src="trailer-en.mp4?v=1210d" type="video/mp4"></video>
     </section>
       <div class="trlbtn"><a class="btn btn-pink" id="bTrailer" rel="noopener" hidden><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L9 3.74a1 1 0 0 0-1.5.86z" fill="currentColor"/></svg><span data-i="trailer">Watch the trailer</span></a></div>
     <section class="shots">
@@ -971,7 +971,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     $('lang').setAttribute('aria-label', t.langLbl); $('lang').value = lang;
     if ($('reel')) $('reel').setAttribute('aria-label', t.vid);
     var tv = $('trl');   /* [c1555] 트레일러 칸 — 한국어는 ko 판 */
-    if (tv) { var tf = lang === 'ko' ? 'trailer-ko' : 'trailer-en', ts = tv.querySelector('source'); tv.setAttribute('aria-label', t.name); if (ts.getAttribute('src') !== tf + '.mp4?v=1120t') { tv.poster = tf + '.jpg?v=1120t'; ts.src = tf + '.mp4?v=1120t'; tv.load(); } }
+    if (tv) { var tf = lang === 'ko' ? 'trailer-ko' : 'trailer-en', ts = tv.querySelector('source'); tv.setAttribute('aria-label', t.name); if (ts.getAttribute('src') !== tf + '.mp4?v=1210d') { tv.poster = tf + '.jpg?v=1210d'; ts.src = tf + '.mp4?v=1210d'; tv.load(); } }
     $('chip').textContent = PRE ? preChip(t) : (!hasPlay && !hasApp) ? t.soon : (hasPlay && hasApp) ? t.outBoth : (hasPlay ? t.outPlay : t.outApp);
     $('ctaNote').textContent = PRE ? t.preNote : t.noteSoon; $('ctaNote').hidden = !PRE && (hasPlay || hasApp);   /* 출시 뒤에는 바로 위 칩 셋(광고 없음·뽑기 없음·15단계 무료)이 그 말을 대신한다 */
     if (PRE) preUi(t); else badges(t);
