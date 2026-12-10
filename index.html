@@ -303,7 +303,7 @@ main>*{grid-column:1/-1;min-width:0}
 .cta>.btn{flex:0 1 360px}
 .cta>.btn:not([hidden])+.btn{margin-top:0}
 .cta>.trust{margin-top:2px}
-.icon{width:96px;height:96px;margin:0 auto 6px;border-radius:24px}
+.icon{width:96px;height:96px;margin:0 auto 6px;border-radius:24px}.icw{width:96px;margin:0 auto 10px}.icw .icon{margin:0}
 .logo{width:min(100%,440px)}
 .tagline{font-size:28px}
 .sub{font-size:16.5px;text-wrap:balance}
@@ -493,6 +493,20 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
 /* [xmas1205] 크리스마스 — 맨 위 가랜드(게임 홈 가랜드 색: 초록 줄·노란 전구·빨간 리본) · 눈송이 14개(카드 뒤 · 글 위로 안 옴 · transform 만) · 업데이트 칸 */
 .xgar{position:absolute;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='30' viewBox='0 0 96 30'%3E%3Cpath d='M-2 5Q48 28 98 5' fill='none' stroke='%23237a3d' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M-2 4Q48 26 98 4' fill='none' stroke='%2346b35f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='19' r='4.6' fill='%23ffd23f'/%3E%3Ccircle cx='20.6' cy='17.6' r='1.5' fill='%23fff7c2'/%3E%3Cpath d='M48 20l-6.5-4v8zM48 20l6.5-4v8z' fill='%23e8323f'/%3E%3Ccircle cx='48' cy='20' r='2.4' fill='%23b81f2c'/%3E%3Ccircle cx='74' cy='19' r='4.6' fill='%23ffd23f'/%3E%3Ccircle cx='72.6' cy='17.6' r='1.5' fill='%23fff7c2'/%3E%3C/svg%3E") repeat-x 0 0/96px 30px;pointer-events:none;z-index:0}
 .xsnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+/* [snow1210] 눈 판(요청 12-10 15:34 「여기도 타이틀 부근에 살짝 눈쌓이게 해주고 눈 더 내리게 해줘 효과」 · 성탄 끝나면 이 표시 줄들을 지움)
+   로고 글자 윗변 눈 덮개 = jb3/*-sn.webp(로고 조각 윤곽에서 만든 겹 그림 · 조각과 같이 튐) · 앱 아이콘 아래 눈 받침 = .icsn · 내리는 눈 = 캔버스 두 겹(.xsc 뒤 · .xsf 앞) */
+.icw{position:relative;z-index:2;width:88px;margin:-46px auto 8px;transform-origin:50% 100%;animation:squish 3.2s ease-in-out infinite}
+.icw .icon{margin:0;animation:none}
+.icsn{position:absolute;left:-7px;right:-7px;bottom:-5px;height:30px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='%23bcd6f2'%3E%3Ccircle cx='14' cy='30' r='10'/%3E%3Ccircle cx='32' cy='25' r='13'/%3E%3Ccircle cx='53' cy='27' r='13'/%3E%3Ccircle cx='72' cy='23' r='14'/%3E%3Ccircle cx='91' cy='27' r='12'/%3E%3Ccircle cx='107' cy='30' r='10'/%3E%3Crect x='5' y='29' width='110' height='11' rx='5.5'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='28' r='9.5'/%3E%3Ccircle cx='32' cy='22.5' r='12.5'/%3E%3Ccircle cx='53' cy='24.5' r='12.5'/%3E%3Ccircle cx='72' cy='20.5' r='13.5'/%3E%3Ccircle cx='91' cy='24.5' r='11.5'/%3E%3Ccircle cx='107' cy='28' r='9.5'/%3E%3Crect x='6' y='27' width='108' height='10' rx='5'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='24' cy='12' r='2'/%3E%3Ccircle cx='64' cy='9' r='2.4'/%3E%3Ccircle cx='98' cy='15' r='1.8'/%3E%3C/g%3E%3C/svg%3E") 50% 100%/100% 100% no-repeat;filter:drop-shadow(0 2px 1px rgba(120,10,70,.22))}
+.jb3 .jl.jls,.jb3 .jls{height:auto;pointer-events:none}
+.jb3 .jls.jlr{position:absolute;left:0;width:100%;max-width:none;margin:0;padding:0;border:0}
+.xsc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.xsc.xsf{position:fixed;z-index:55}
+.xsnow.cv b{display:none}
+@media (prefers-reduced-motion:reduce){.icw{animation:none}}
+@media (max-width:380px){.hinfo .icw{margin-bottom:4px}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1023px){.hinfo .icw{display:none}}
+
 .xsnow b{position:absolute;top:-14px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o,.7);will-change:transform;animation:xsn var(--d) linear var(--dl) infinite}
 @keyframes xsn{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(100vh + 30px),0)}}
 @media (prefers-reduced-motion:reduce){.xsnow b{animation:none;top:var(--y)}}
@@ -603,7 +617,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     </div>
     </div>
     <div class="hinfo">
-    <img class="icon" src="icon-512.jpg?v=1210r" width="88" height="88" alt="Pop! JellyPangPang app icon: a surprised blue jelly in a Santa hat with a round red nose">
+    <div class="icw"><img class="icon" src="icon-512.jpg?v=1210r" width="88" height="88" alt="Pop! JellyPangPang app icon: a surprised blue jelly in a Santa hat with a round red nose"><i class="icsn" aria-hidden="true"></i></div><!-- [snow1210] -->
     <h1>Pop! JellyPangPang</h1>
     <img class="logo en" src="logo-en.webp?v=1121r" width="960" height="232" alt="" decoding="async">
     <img class="logo ko" src="logo-ko.webp" width="960" height="455" alt="" decoding="async">
@@ -1199,7 +1213,15 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
 /* [jb3] 로고 통통 v3 — 단어 통째로 · 요청 11-11 06:1x 「…잘 안되면 그냥 글자 한단어 통째로 움직여도 된다」 · 움직임 줄이기 설정이면 아무것도 안 함 */
 (function () {
   try {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var SM = {"en": [-9.914, 109.914], "ko": [-10.11, 110.11], "ja": [-9.934, 109.934], "zh": [-9.945, 109.945], "zt": [-9.863, 109.863], "ar": [-10.036, 110.036]};  /* [snow1210] 눈 덮개 겹 그림은 로고 위로 높이의 약 10% 더 큼: [top%, height%] */
+    function snw(key, i, cls) { var e = document.createElement('img'); e.className = cls; e.alt = ''; e.setAttribute('aria-hidden', 'true'); e.decoding = 'async'; e.style.top = SM[key][0] + '%'; e.style.height = SM[key][1] + '%'; e.onerror = function () { if (e.parentNode) e.parentNode.removeChild(e); }; e.src = 'jb3/jb3-' + key + '-' + i + '-sn.webp?v=1210s'; return e; }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {  /* 움직임 줄이기: 조각 없이 원래 그림 위에 덮개만 */
+      var ri = document.querySelectorAll('img.logo');
+      for (var rn = 0; rn < ri.length; rn++) { var rimg = ri[rn], rk = null; for (var kk in SM) if (rimg.classList.contains(kk)) rk = kk; if (!rk) continue;
+        var rb = document.createElement('div'); rb.className = rimg.className + ' jb3'; rimg.parentNode.insertBefore(rb, rimg); rb.appendChild(rimg); rimg.className = 'jbsz';
+        rb.appendChild(snw(rk, 1, 'jls jlr')); rb.appendChild(snw(rk, 2, 'jls jlr')); }
+      return;
+    }
     var T = {"zt":{"u":[{"i":1,"z":1,"ox":49.92,"oy":35.34,"bb":[31.72,0.27,68.12,35.34]},{"i":2,"z":2,"ox":50.0,"oy":99.73,"bb":[0.16,35.34,99.84,99.73]}]},"ko":{"u":[{"i":1,"z":1,"ox":49.95,"oy":30.99,"bb":[30.42,0.66,69.48,30.99]},{"i":2,"z":2,"ox":49.95,"oy":99.12,"bb":[0.31,32.53,99.58,99.12]}]},"en":{"u":[{"i":1,"z":1,"ox":50.0,"oy":40.09,"bb":[38.33,0.0,61.67,40.09]},{"i":2,"z":2,"ox":50.0,"oy":100.0,"bb":[1.15,44.83,98.85,100.0]}]},"ja":{"u":[{"i":1,"z":1,"ox":49.95,"oy":32.12,"bb":[31.98,0.0,67.92,32.12]},{"i":2,"z":2,"ox":49.95,"oy":99.67,"bb":[0.0,35.1,99.9,99.67]}]},"zh":{"u":[{"i":1,"z":1,"ox":49.95,"oy":35.36,"bb":[31.67,0.0,68.23,35.36]},{"i":2,"z":2,"ox":49.95,"oy":99.82,"bb":[0.0,35.54,99.9,99.82]}]},"ar":{"u":[{"i":1,"z":1,"ox":49.48,"oy":35.22,"bb":[33.96,0.18,65.0,35.22]},{"i":2,"z":2,"ox":49.95,"oy":99.82,"bb":[0.0,35.58,99.9,99.82]}]}};
     var boxes = [];
     var imgs = document.querySelectorAll('img.logo');
@@ -1217,14 +1239,15 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
         var u = t.u[j], e = document.createElement('img');
         e.className = 'jl'; e.alt = ''; e.setAttribute('aria-hidden', 'true'); e.decoding = 'sync'; e.__f = 'jb3/jb3-' + key + '-' + u.i + '.webp?v=1123a';
         e.style.transformOrigin = u.ox + '% ' + u.oy + '%'; units[u.i] = e; files.push(e); box.appendChild(e);
+        var sn = snw(key, u.i, 'jl jls'); sn.style.transformOrigin = u.ox + '% ' + ((-SM[key][0] + u.oy) / SM[key][1] * 100).toFixed(2) + '%'; e.__sn = sn; box.appendChild(sn);  /* [snow1210] 조각과 같은 자리에서 같이 튐 */
       }
       box.__t = t; box.__units = units; box.__files = files; boxes.push(box);
     }
     /* 깜빡임 없앰(요청 11-11 06:5x 「…살짝 깜빡이듯 보이는데…」): 원래 그림↔조각을 오가지 않는다. 조각을 다 불러와 그린 뒤 원래 그림 위에 겹쳐 띄우고(.on · 겹치면 화소 같음), 두 프레임 뒤 원래 그림을 숨겨(.go) 그 뒤로는 조각만 쓴다 */
     function poke(box, i, c) {
       var e = box.__units[i]; if (!e) return;
-      e.classList.remove('t', 'b'); void box.offsetWidth;
-      e.classList.add(c);
+      e.classList.remove('t', 'b'); if (e.__sn) e.__sn.classList.remove('t', 'b'); void box.offsetWidth;
+      e.classList.add(c); if (e.__sn) e.__sn.classList.add(c);
     }
     function hit(box, ev) {
       var r = box.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * 100, y = (ev.clientY - r.top) / r.height * 100, best = null, bz = -1;
@@ -1455,6 +1478,62 @@ ap();try{new MutationObserver(ap).observe(document.documentElement,{attributes:t
   });
   put();
   new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+<script>/* [snow1210] 내리는 눈 · 캔버스 두 겹(뒤: 작은 눈 많이, 앞: 큰 눈 조금) · requestAnimationFrame 하나 · 탭이 숨으면 멈춤 · 움직임 줄이기면 안 돌고 원래 CSS 눈(정지) 그대로 · 누름 막지 않음 */
+(function () {
+  try {
+    var box = document.querySelector('.xsnow'); if (!box) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cb = document.createElement('canvas'), cf = document.createElement('canvas');
+    if (!cb.getContext) return;
+    var gb = cb.getContext('2d'), gf = cf.getContext('2d'); if (!gb || !gf) return;
+    cb.className = 'xsc'; cf.className = 'xsc xsf'; cb.setAttribute('aria-hidden', 'true'); cf.setAttribute('aria-hidden', 'true');
+    box.appendChild(cb); document.body.appendChild(cf); box.classList.add('cv');
+    var spr = document.createElement('canvas'); spr.width = spr.height = 32;
+    var sg = spr.getContext('2d'), gr = sg.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.55, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    sg.fillStyle = gr; sg.fillRect(0, 0, 32, 32);
+    var W = 0, H = 0, B = [], F = [], R = Math.random;
+    function mk(fr, top) {
+      return { x: R() * W, y: top ? -10 - R() * 40 : R() * H, r: fr ? 2.3 + R() * 2.4 : .9 + R() * 1.6, v: fr ? 52 + R() * 46 : 20 + R() * 28,
+        a: fr ? .78 + R() * .2 : .5 + R() * .35, w: .5 + R() * 1.1, p: R() * 6.3, s: fr ? 12 + R() * 16 : 5 + R() * 10, dx: -4 - R() * 10 };
+    }
+    function size() {
+      var w = window.innerWidth, h = window.innerHeight;
+      if (w === W && Math.abs(h - H) < 80 && H) return;
+      W = w; H = h;
+      var d = Math.min(window.devicePixelRatio || 1, 1.5);
+      cb.width = cf.width = Math.round(W * d); cb.height = cf.height = Math.round(H * d);
+      gb.setTransform(d, 0, 0, d, 0, 0); gf.setTransform(d, 0, 0, d, 0, 0);
+      var nb = Math.max(50, Math.min(140, Math.round(W * H / 5200))), nf = Math.max(18, Math.min(44, Math.round(W * H / 16000)));
+      while (B.length < nb) B.push(mk(0)); B.length = nb;
+      while (F.length < nf) F.push(mk(1)); F.length = nf;
+    }
+    function step(g, L, dt, t) {
+      g.clearRect(0, 0, W, H);
+      for (var i = 0; i < L.length; i++) {
+        var f = L[i];
+        f.y += f.v * dt; f.x += f.dx * dt;
+        if (f.y > H + 12) { L[i] = f = mk(L === F, 1); }
+        if (f.x < -20) f.x += W + 40;
+        var px = f.x + Math.sin(t * f.w + f.p) * f.s, q = f.r * 1.7;
+        g.globalAlpha = f.a; g.drawImage(spr, px - q, f.y - q, q * 2, q * 2);
+      }
+    }
+    var last = 0, raf = 0;
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      step(gb, B, dt, now / 1000); step(gf, F, dt, now / 1000);
+      if (!document.hidden) raf = requestAnimationFrame(tick);
+    }
+    size();
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 150); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !raf) { last = 0; raf = requestAnimationFrame(tick); } });
+    raf = requestAnimationFrame(tick);
+  } catch (e) {}
 })();
 </script>
 </body>
