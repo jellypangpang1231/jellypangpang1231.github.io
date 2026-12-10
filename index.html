@@ -303,7 +303,7 @@ main>*{grid-column:1/-1;min-width:0}
 .cta>.btn{flex:0 1 360px}
 .cta>.btn:not([hidden])+.btn{margin-top:0}
 .cta>.trust{margin-top:2px}
-.icon{width:96px;height:96px;margin:0 auto 6px;border-radius:24px}.icw{width:96px;margin:0 auto 10px}.icw .icon{margin:0}
+.icon{width:96px;height:96px;margin:0 auto 6px;border-radius:24px}
 .logo{width:min(100%,440px)}
 .tagline{font-size:28px}
 .sub{font-size:16.5px;text-wrap:balance}
@@ -494,18 +494,13 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
 .xgar{position:absolute;left:0;right:0;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='30' viewBox='0 0 96 30'%3E%3Cpath d='M-2 5Q48 28 98 5' fill='none' stroke='%23237a3d' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M-2 4Q48 26 98 4' fill='none' stroke='%2346b35f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='19' r='4.6' fill='%23ffd23f'/%3E%3Ccircle cx='20.6' cy='17.6' r='1.5' fill='%23fff7c2'/%3E%3Cpath d='M48 20l-6.5-4v8zM48 20l6.5-4v8z' fill='%23e8323f'/%3E%3Ccircle cx='48' cy='20' r='2.4' fill='%23b81f2c'/%3E%3Ccircle cx='74' cy='19' r='4.6' fill='%23ffd23f'/%3E%3Ccircle cx='72.6' cy='17.6' r='1.5' fill='%23fff7c2'/%3E%3C/svg%3E") repeat-x 0 0/96px 30px;pointer-events:none;z-index:0}
 .xsnow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 /* [snow1210] 눈 판(요청 12-10 15:34 「여기도 타이틀 부근에 살짝 눈쌓이게 해주고 눈 더 내리게 해줘 효과」 · 성탄 끝나면 이 표시 줄들을 지움)
-   로고 글자 윗변 눈 덮개 = jb3/*-sn.webp(로고 조각 윤곽에서 만든 겹 그림 · 조각과 같이 튐) · 앱 아이콘 아래 눈 받침 = .icsn · 내리는 눈 = 캔버스 두 겹(.xsc 뒤 · .xsf 앞) */
-.icw{position:relative;z-index:2;width:88px;margin:-46px auto 8px;transform-origin:50% 100%;animation:squish 3.2s ease-in-out infinite}
-.icw .icon{margin:0;animation:none}
-.icsn{position:absolute;left:-7px;right:-7px;bottom:-5px;height:30px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cg fill='%23bcd6f2'%3E%3Ccircle cx='14' cy='30' r='10'/%3E%3Ccircle cx='32' cy='25' r='13'/%3E%3Ccircle cx='53' cy='27' r='13'/%3E%3Ccircle cx='72' cy='23' r='14'/%3E%3Ccircle cx='91' cy='27' r='12'/%3E%3Ccircle cx='107' cy='30' r='10'/%3E%3Crect x='5' y='29' width='110' height='11' rx='5.5'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14' cy='28' r='9.5'/%3E%3Ccircle cx='32' cy='22.5' r='12.5'/%3E%3Ccircle cx='53' cy='24.5' r='12.5'/%3E%3Ccircle cx='72' cy='20.5' r='13.5'/%3E%3Ccircle cx='91' cy='24.5' r='11.5'/%3E%3Ccircle cx='107' cy='28' r='9.5'/%3E%3Crect x='6' y='27' width='108' height='10' rx='5'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='24' cy='12' r='2'/%3E%3Ccircle cx='64' cy='9' r='2.4'/%3E%3Ccircle cx='98' cy='15' r='1.8'/%3E%3C/g%3E%3C/svg%3E") 50% 100%/100% 100% no-repeat;filter:drop-shadow(0 2px 1px rgba(120,10,70,.22))}
+   (12-10 16:08 「앱아이콘 눈 쌓인거 그대로 넣어서 따로 눈 쌓인거 넣지마 앱 아이콘은. … 밑에 타이틀도 부분 부분 쌓여야지」 → 아이콘 받침 뺌, 덮개는 글자 꼭대기 몇 곳만)
+   로고 글자 윗변 눈 덮개 = jb3/*-sn.webp(로고 조각 윤곽에서 만든 겹 그림 · 조각과 같이 튐) · 내리는 눈 = 캔버스 두 겹(.xsc 뒤 · .xsf 앞) */
 .jb3 .jl.jls,.jb3 .jls{height:auto;pointer-events:none}
 .jb3 .jls.jlr{position:absolute;left:0;width:100%;max-width:none;margin:0;padding:0;border:0}
 .xsc{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .xsc.xsf{position:fixed;z-index:55}
 .xsnow.cv b{display:none}
-@media (prefers-reduced-motion:reduce){.icw{animation:none}}
-@media (max-width:380px){.hinfo .icw{margin-bottom:4px}}
-@media (orientation:landscape) and (max-height:500px) and (max-width:1023px){.hinfo .icw{display:none}}
 
 .xsnow b{position:absolute;top:-14px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o,.7);will-change:transform;animation:xsn var(--d) linear var(--dl) infinite}
 @keyframes xsn{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),calc(100vh + 30px),0)}}
@@ -617,7 +612,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     </div>
     </div>
     <div class="hinfo">
-    <div class="icw"><img class="icon" src="icon-512.jpg?v=1210r" width="88" height="88" alt="Pop! JellyPangPang app icon: a surprised blue jelly in a Santa hat with a round red nose"><i class="icsn" aria-hidden="true"></i></div><!-- [snow1210] -->
+    <img class="icon" src="icon-512.jpg?v=1210r" width="88" height="88" alt="Pop! JellyPangPang app icon: a surprised blue jelly in a Santa hat with a round red nose">
     <h1>Pop! JellyPangPang</h1>
     <img class="logo en" src="logo-en.webp?v=1121r" width="960" height="232" alt="" decoding="async">
     <img class="logo ko" src="logo-ko.webp" width="960" height="455" alt="" decoding="async">
@@ -1214,7 +1209,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
 (function () {
   try {
     var SM = {"en": [-9.914, 109.914], "ko": [-10.11, 110.11], "ja": [-9.934, 109.934], "zh": [-9.945, 109.945], "zt": [-9.863, 109.863], "ar": [-10.036, 110.036]};  /* [snow1210] 눈 덮개 겹 그림은 로고 위로 높이의 약 10% 더 큼: [top%, height%] */
-    function snw(key, i, cls) { var e = document.createElement('img'); e.className = cls; e.alt = ''; e.setAttribute('aria-hidden', 'true'); e.decoding = 'async'; e.style.top = SM[key][0] + '%'; e.style.height = SM[key][1] + '%'; e.onerror = function () { if (e.parentNode) e.parentNode.removeChild(e); }; e.src = 'jb3/jb3-' + key + '-' + i + '-sn.webp?v=1210s'; return e; }
+    function snw(key, i, cls) { var e = document.createElement('img'); e.className = cls; e.alt = ''; e.setAttribute('aria-hidden', 'true'); e.decoding = 'async'; e.style.top = SM[key][0] + '%'; e.style.height = SM[key][1] + '%'; e.onerror = function () { if (e.parentNode) e.parentNode.removeChild(e); }; e.src = 'jb3/jb3-' + key + '-' + i + '-sn.webp?v=1210t'; return e; }
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {  /* 움직임 줄이기: 조각 없이 원래 그림 위에 덮개만 */
       var ri = document.querySelectorAll('img.logo');
       for (var rn = 0; rn < ri.length; rn++) { var rimg = ri[rn], rk = null; for (var kk in SM) if (rimg.classList.contains(kk)) rk = kk; if (!rk) continue;
