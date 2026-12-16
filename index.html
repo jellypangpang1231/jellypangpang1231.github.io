@@ -627,6 +627,23 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
 }
 @media (min-width:640px){.lptabs{margin:22px 0 0;border-radius:999px;padding:7px}.lptabs button{font-size:16.5px}.lptiles{padding:20px 22px}.lptiles>h2{font-size:22px}.lptiles ul{gap:14px}.lptiles b{font-size:16px;padding:10px 6px}}
 @media (min-width:1024px){.lptabs{width:100%;margin:30px 0 0;top:8px}.lptabs>div{max-width:none}.lptiles{margin-top:26px}.lptiles ul{gap:20px}.lptiles b{font-size:18px}}
+/* [top1216] 12-16 10:29 첫 화면 정리 — ① 큰 단추 아래 작은 단추(앱 스토어·스팀·탭탭)는 같은 높이 한 줄(좁으면 셋이 같이 줄어듦)
+   ② 탭 줄: 고르지 않은 탭은 짙은 분홍 알약 + 흰 글씨(대비 4.5:1 넘김), 고른 탭은 흰 알약 그대로 ③ 로고 → 대전 띠 → 한 줄 소개 → 단추 → 작은 안내 한 줄 ④ 맨 위 영상 16:9 성탄 트레일러 */
+.reel{aspect-ratio:16/9}
+.bdgs.sm>.bdg{--bh:min(42px,calc((100cqw - 1px)/var(--rw,9)));margin:calc(var(--bh)/8)}.bdgs.sm{flex-wrap:nowrap}.bdgs.sm>.brk{display:none}
+@media (min-width:1024px){.bdgs.sm>.bdg{--bh:min(40px,calc((100cqw - 1px)/var(--rw,9)))}}
+.reel>.snd{top:auto;bottom:10px}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){.hinfo .getit{display:flex;flex-direction:column;align-items:center;gap:14px}.hinfo .getit>.gcol{width:100%}.hinfo .getit>.qrbox{flex-direction:row;width:auto;max-width:100%;gap:12px;padding:10px 16px 10px 10px;text-align:start}.hinfo .getit>.qrbox img{width:88px;height:88px}.hinfo .getit>.qrbox span{max-width:12em}}
+.gcol>.big1{order:1}.gcol>.bdgs{order:2}.gcol>.getline{order:3;margin:10px 0 0;font-size:13.5px;font-weight:700;opacity:.95}
+.hinfo .tagline{display:none}
+.hinfo .vshead{margin-top:12px}
+.hinfo .vshead+.slogan{margin:10px auto 0;max-width:24em;font-size:clamp(16px,4.4vw,19px);line-height:1.3;text-wrap:balance}
+.hinfo .getit{margin-top:14px}
+@media (max-width:380px){.hinfo .vshead+.slogan{font-size:15.5px;margin-top:8px}}
+@media (max-width:430px) and (max-height:860px){.hinfo .vshead+.slogan{margin-top:8px}}
+@media (min-width:1024px){.hinfo .vshead+.slogan{font-size:20px;margin-top:12px}}
+.lptabs button:not(.on){background:rgba(120,0,55,.42);color:#fff;text-shadow:0 1px 0 rgba(80,0,40,.35);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.lptabs button.on{color:#c8146a}
 </style>
 <!-- [c708b] -->
 <!-- [c844] -->
@@ -643,8 +660,8 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
   <header class="hero">
     <div class="rbox">
     <div class="reel">
-      <video id="reel" autoplay muted loop playsinline preload="auto" poster="hero.jpg?v=1120j" width="720" height="540" aria-label="Gameplay: real-time online 3v3 team battle, jellies drop bombs and pop each other">
-        <source src="hero.mp4?v=1120j" type="video/mp4">
+      <video id="reel" autoplay muted loop playsinline preload="auto" poster="hero-xm-en.jpg?v=1216x" width="768" height="432" aria-label="Gameplay: real-time online 3v3 team battle, jellies drop bombs and pop each other">
+        <source src="hero-xm-en.mp4?v=1216x" type="video/mp4"><!-- [top1216] 성탄 트레일러(유튜브 ySmXmSFvbWE 와 같은 편집 · 구글 판 끝 카드 = 로고와 부제만) · 한국어는 ko 판 -->
       </video>
       <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Turn sound on">
         <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z" fill="currentColor"/><path d="M16 9.4l5 5.2M21 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -662,8 +679,8 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     <img class="logo zt" src="logo-zh-Hant.webp" width="640" height="365" alt="" decoding="async">
     <img class="logo ja" src="logo-ja.webp" width="960" height="302" alt="" decoding="async">
     <p class="enname" lang="en">Pop! JellyPangPang</p>
-    <p class="slogan" data-i="slg">The world’s squishiest party game</p><!-- [slg1208] C-2715 슬로건(요청 12-08 열여덟가지 3번) · 스토어 짧은 설명, 랜딩 첫 화면, 영상 끝 장면 세 곳에만 --><!-- [c1117n] 한국어·일본어·번체는 로고 아래 영어 이름 한 줄 · [name1204] 간체·아랍어도(간체 상점 이름 果冻碰碰乐 - Pop! JellyPangPang 과 같게) -->
     <p class="vshead" id="vsHead"><span class="lv" aria-hidden="true"></span><span data-i="vbH">Real-time online battles</span></p><!-- [vsh1118] 첫 화면 큰 대전 띠 -->
+    <p class="slogan" data-i="slg">The world’s squishiest party game</p><!-- [top1216] 대전 띠 아래 한 줄 소개 하나 · [slg1208] C-2715 슬로건(요청 12-08 열여덟가지 3번) · 스토어 짧은 설명, 랜딩 첫 화면, 영상 끝 장면 세 곳에만 --><!-- [c1117n] 한국어·일본어·번체는 로고 아래 영어 이름 한 줄 · [name1204] 간체·아랍어도(간체 상점 이름 果冻碰碰乐 - Pop! JellyPangPang 과 같게) -->
     <p class="tagline"><span data-i="tag1" class="tgvs">Real-time online battles, up to 3v3!</span> <span data-i="tag2">Squish your jelly, then go pang-pang with bombs!</span><!-- [vs1118] 대전 줄 먼저, 촉감은 뒤 줄 --><!-- [c731b] --><!-- [c731c] --></p>
     <div class="preget" id="preGet" hidden>
       <a class="btn btn-pre" id="bPreApp" rel="noopener"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16l-2-2zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="aAppPre">Pre-order on the App Store</span></a>
@@ -980,14 +997,15 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     try {
       var box = $('bdgs'), br = box.querySelector('.brk'), it = [], i, st = $('bSteam'), rg = parseFloat($('bPlay').style.getPropertyValue('--r')) || 3.3646;
       for (i = 0; i < box.children.length; i++) { var e = box.children[i]; if (e.classList.contains('bdg') && !e.hidden) it.push(e); }
-      var cut = box.classList.contains('sm') ? it.length : it.length === 3 && it[0] === st ? 1 : 2;   /* 배지가 셋이고 스팀이 맨 앞(PC 한국어)이면 스팀 혼자 윗줄 — 아랫줄 하나만 남는 거꾸로 된 짜임을 피함 */
+      var sm = box.classList.contains('sm'), cut = sm ? it.length : it.length === 3 && it[0] === st ? 1 : 2;   /* 배지가 셋이고 스팀이 맨 앞(PC 한국어)이면 스팀 혼자 윗줄 — 아랫줄 하나만 남는 거꾸로 된 짜임을 피함 */
       if (it.length > cut) box.insertBefore(br, it[cut]); else box.appendChild(br);
       var R = function (e) { return e === st ? 0 : (parseFloat(e.style.getPropertyValue('--r')) || 3); }, rows = [it.slice(0, cut), it.slice(cut)], s = rows.map(function (r) { return r.reduce(function (a, e) { return a + R(e); }, 0); });
       var k = rows[0].indexOf(st) >= 0 ? 0 : rows[1].indexOf(st) >= 0 ? 1 : -1, rs = rg;
       var mx = rg; for (i = 0; i < it.length; i++) if (it[i] !== st) mx = Math.max(mx, R(it[i]));   /* 스팀은 가장 넓은 공식 배지보다 넓어지지 않음(Codex 11-16: PC 두 줄 끝 맞춤) */
-      if (k >= 0 && rows[k].length > 1) rs = Math.max(2.2, Math.min(mx, s[1 - k] - s[k]));
+      if (sm && k >= 0 && rows[k].length > 1) { rs = 9; for (i = 0; i < it.length; i++) if (it[i] !== st) rs = Math.min(rs, R(it[i])); }   /* [top1216] 큰 단추 아래 한 줄: 스팀도 옆 배지와 같은 크기 */
+      else if (k >= 0 && rows[k].length > 1) rs = Math.max(2.2, Math.min(mx, s[1 - k] - s[k]));
       if (k >= 0) { st.style.setProperty('--r', rs.toFixed(4)); s[k] += rs; }
-      box.style.setProperty('--rw', (Math.max(s[0], s[1]) + 0.52).toFixed(4));
+      box.style.setProperty('--rw', (sm ? s[0] + 0.25 * rows[0].length + 0.02 : Math.max(s[0], s[1]) + 0.52).toFixed(4));   /* [top1216] 한 줄 = 배지 폭 합 + 배지마다 높이 1/4 여백 */
     } catch (e) {}
   }
   /* [dev1117] 단추 줄 짜기 — 안드로이드 = 구글 플레이 크게, 아이폰·아이패드 = 앱 스토어 크게, PC = 스팀 크게(QR 은 옆 그대로).
@@ -1131,6 +1149,8 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     for (i = 0; i < LANGS.length; i++) if (LANGS[i][0] === lang) $('langName').textContent = LANGS[i][1];
     $('lang').setAttribute('aria-label', t.langLbl); $('lang').value = lang;
     if ($('reel')) $('reel').setAttribute('aria-label', t.vid);
+    var hv = $('reel'), hs = hv && hv.querySelector('source'), hf = lang === 'ko' ? 'hero-xm-ko' : 'hero-xm-en';   /* [top1216] 맨 위 성탄 트레일러 — 한국어는 게임 글씨가 한국어인 판 */
+    if (hs && hs.getAttribute('src') !== hf + '.mp4?v=1216x') { var hp = !hv.paused; hv.poster = hf + '.jpg?v=1216x'; hs.src = hf + '.mp4?v=1216x'; hv.load(); if (hp || hv.autoplay) { var hq = hv.play(); if (hq && hq.catch) hq.catch(function () {}); } }
     var tv = $('trl');   /* [c1555] 트레일러 칸 — 한국어는 ko 판 */
     if (tv) { var tf = lang === 'ko' ? 'trailer-ko' : 'trailer-en', ts = tv.querySelector('source'); tv.setAttribute('aria-label', t.name); if (ts.getAttribute('src') !== tf + '.mp4?v=1210d') { tv.poster = tf + '.jpg?v=1210d'; ts.src = tf + '.mp4?v=1210d'; tv.load(); } }
     $('chip').textContent = PRE ? preChip(t) : (!hasPlay && !hasApp) ? t.soon : (hasPlay && hasApp) ? t.outBoth : (hasPlay ? t.outPlay : t.outApp);
@@ -1181,7 +1201,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
       else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.controls = true; }); }
       var AC = window.AudioContext || window.webkitAudioContext, FADE = 1, hasSess = !!(navigator.audioSession && 'type' in navigator.audioSession);
       var S = {
-        v: { src: 'hero-loop.m4a?v=1118w', lead: 0.5, d: 8 * (60 / 140 * 4), vol: 1, buf: null, node: null, gain: null, t0: 0, loading: false },
+        v: { src: 'hero-xm.m4a?v=1216x', lead: 0.5, d: 880 / 30, vol: 1, buf: null, node: null, gain: null, t0: 0, loading: false },
         x: { src: 'xmas-loop.mp3?v=1207x', lead: 0.5, d: 91.2, vol: 0.8, buf: null, node: null, gain: null, t0: 0, loading: false }
       };
       var ctx = null, el = null, mode = '', want = 'v', zone = 'v';
