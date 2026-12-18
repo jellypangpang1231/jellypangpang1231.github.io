@@ -742,11 +742,11 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
       <div class="hlm plv2"><video id="txVid" muted loop playsinline preload="none" poster="tex-reel-en.jpg?v=1111q" width="480" height="600" aria-hidden="true" tabindex="-1"><source src="tex-reel-en.mp4?v=1111q" type="video/mp4"></video></div>
     </div>
   </section>
-  <section class="intro" aria-labelledby="oH"><!-- [lorder] 2 무슨 게임인가 — 한 줄 정의 · 29초 트레일러(무음 · 모든 말 영어 판) · 트레일러 보기(소리 · 유튜브) · 스토어 그림 8장 -->
+  <section class="intro" aria-labelledby="oH"><!-- [lorder] 2 무슨 게임인가 — 한 줄 정의 · 15초 트레일러(무음 · 한국어는 ko 판) · 트레일러 보기(소리 · 유튜브) · 스토어 그림 8장 -->
     <div class="sech"><h2 id="oH" data-i="oH">JellyPangPang at a glance</h2>
     <p data-i="oP">Trap them with jelly bombs and pop! Battle up to 6 online in real time.</p></div>
-    <section class="trl" aria-label="Trailer"><!-- [c1555] 12-19 트레일러 16:9(무음 · 모든 말 같은 영어 판) — 맨 위 4:3 영상은 그대로 -->
-      <video id="trl" muted loop playsinline preload="none" poster="trailer-1219.jpg?v=1219t" width="960" height="540" aria-label="Pop! JellyPangPang"><source src="trailer-1219.mp4?v=1219t" type="video/mp4"></video>
+    <section class="trl" aria-label="Trailer"><!-- [c1555] 새 트레일러 16:9(무음 · 한국어는 ko 판, 나머지는 en 판) — 맨 위 4:3 영상은 그대로 -->
+      <video id="trl" muted loop playsinline preload="none" poster="trailer-en.jpg?v=1210d" width="960" height="540" aria-label="Pop! JellyPangPang"><source src="trailer-en.mp4?v=1210d" type="video/mp4"></video>
     </section>
       <div class="trlbtn"><a class="btn btn-pink" id="bTrailer" rel="noopener" hidden><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L9 3.74a1 1 0 0 0-1.5.86z" fill="currentColor"/></svg><span data-i="trailer">Watch the trailer</span></a></div>
     <section class="shots">
@@ -998,7 +998,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
      phase    : ''(기본 · 위 주소에 따라 '곧 출시' / '출시됨') | 'pre'(사전 예약 화면 — 구글 사전 등록 · 애플 사전 주문 글자 단추, play·appstore 중 하나는 채워져 있어야 함) | 'live'(= '' 와 같음, 기록용)
      launch   : 'YYYY-MM-DD' — pre 일 때 칩에 "10월 8일 출시" 로 현지화해 보인다(비우면 날짜 없이 · 날짜가 지나면 저절로 빠진다)
      ──────────────────────────────────────────────────────────────────── */
-  var CFG = { play: 'https://play.google.com/store/apps/details?id=com.jellypangpang.game', appstore: 'https://apps.apple.com/app/id6817233245', applePt: '129487925', trailer: 'https://youtu.be/KYx9WnObAyk', phase: 'live', launch: '', taptap: 'https://www.taptap.io/app/34264921', ttBadge: 'android', steam: 'https://store.steampowered.com/app/5396440', xmMob: 'live' };   /* [xmas1205] 1.0.67 안드로이드 심사 통과 뒤 'live' 로 */   /* [c844] steam: 스팀 상점 주소(비우면 PC 단추가 'PC(스팀)는 곧 나와요' 글자로 돌아간다) · [c958] 10-11 상점 공개('곧 출시 예정' — 찜하기)로 채움 */
+  var CFG = { play: 'https://play.google.com/store/apps/details?id=com.jellypangpang.game', appstore: 'https://apps.apple.com/app/id6817233245', applePt: '129487925', trailer: 'https://youtu.be/iavbjXv77SY', phase: 'live', launch: '', taptap: 'https://www.taptap.io/app/34264921', ttBadge: 'android', steam: 'https://store.steampowered.com/app/5396440', xmMob: 'live' };   /* [xmas1205] 1.0.67 안드로이드 심사 통과 뒤 'live' 로 */   /* [c844] steam: 스팀 상점 주소(비우면 PC 단추가 'PC(스팀)는 곧 나와요' 글자로 돌아간다) · [c958] 10-11 상점 공개('곧 출시 예정' — 찜하기)로 채움 */
 
   var $ = function (id) { return document.getElementById(id); };
   var INL = window.__INL || {};                   /* 한 장짜리 미리보기(build.py)만 쓴다 — 파일 이름 → 박아 넣은 그림(스크린샷·배지) */
@@ -1195,7 +1195,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     var hv = $('reel'), hs = hv && hv.querySelector('source'), hf = lang === 'ko' ? 'hero-xm-ko' : 'hero-xm-en';   /* [top1216] 맨 위 성탄 트레일러 — 한국어는 게임 글씨가 한국어인 판 */
     if (hs && hs.getAttribute('src') !== hf + '.mp4?v=1216x') { var hp = !hv.paused; hv.poster = hf + '.jpg?v=1216x'; hs.src = hf + '.mp4?v=1216x'; hv.load(); if (hp || hv.autoplay) { var hq = hv.play(); if (hq && hq.catch) hq.catch(function () {}); } }
     var tv = $('trl');   /* [c1555] 트레일러 칸 — 한국어는 ko 판 */
-    if (tv) { var tf = 'trailer-1219', ts = tv.querySelector('source'); tv.setAttribute('aria-label', t.name); if (ts.getAttribute('src') !== tf + '.mp4?v=1219t') { tv.poster = tf + '.jpg?v=1219t'; ts.src = tf + '.mp4?v=1219t'; tv.load(); } }
+    if (tv) { var tf = lang === 'ko' ? 'trailer-ko' : 'trailer-en', ts = tv.querySelector('source'); tv.setAttribute('aria-label', t.name); if (ts.getAttribute('src') !== tf + '.mp4?v=1210d') { tv.poster = tf + '.jpg?v=1210d'; ts.src = tf + '.mp4?v=1210d'; tv.load(); } }
     $('chip').textContent = PRE ? preChip(t) : (!hasPlay && !hasApp) ? t.soon : (hasPlay && hasApp) ? t.outBoth : (hasPlay ? t.outPlay : t.outApp);
     $('ctaNote').textContent = PRE ? t.preNote : t.noteSoon; $('ctaNote').hidden = !PRE && (hasPlay || hasApp);   /* 출시 뒤에는 바로 위 칩 셋(광고 없음·결제 우위 없음·15단계 무료)이 그 말을 대신한다 */
     if (PRE) preUi(t); else badges(t);
