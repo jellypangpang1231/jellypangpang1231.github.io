@@ -736,14 +736,14 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
       <button type="button" class="sx sx-next" id="sxNext" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <h3 class="shlab" data-i="shV">Portrait</h3>
       <ul class="strip" id="strip" tabindex="0" aria-label="Screenshots"><!-- [l1108] 승인된 새 스토어 그림 8장 · 언어마다 제 그림 -->
-        <li><img src="shot-en-1.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-2.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-3.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-4.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-5.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-6.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-7.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
-        <li><img src="shot-en-8.webp?v=1216" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-1.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-2.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-3.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-4.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-5.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-6.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-7.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
+        <li><img src="shot-en-8.webp?v=1218" width="540" height="960" loading="lazy" decoding="async" alt=""></li>
       </ul>
     </section>
     <section class="lshots" aria-label="Landscape"><!-- [lp1216] C-3028 가로 화면 따로(m18m 실제 화면 915x412) · 세로 줄 화살표와 안 엉키게 칸 밖 -->
@@ -1163,7 +1163,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
       st.setAttribute('aria-label', t.shots);
       var im = st.querySelectorAll('li:not(.land) img'), set = lang;   /* [l1108] 13개 언어 모두 제 그림 */   /* [c878d] 차례: 혼자 인게임 · 맵 만들기 · 둘이서 · 도전장 편지 · 대장 · 도전장 지도 · 꾸미기 · 마을 · 말랑 · 레벨 3 · 레벨 4 · [c878e] 둘이서 FAQ 형용사 뺌 · 점프 화살표 없는 컷 */
       for (i = 0; i < im.length; i++) {
-        setSrc(im[i], 'shot-' + set + '-' + (i + 1) + '.webp?v=1216');   /* [lp1216] 스토어 지금 그림 */   /* [c1929] 새 화면 캐시 키 */
+        setSrc(im[i], 'shot-' + set + '-' + (i + 1) + '.webp?v=1218');   /* [lp1216] 스토어 지금 그림 */   /* [c1929] 새 화면 캐시 키 */
         im[i].alt = (t.alts && t.alts[i]) || (t.shot + ' ' + (i + 1));
       }
     }
