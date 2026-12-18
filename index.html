@@ -354,7 +354,7 @@ footer{margin-top:30px}
 .padband{text-align:center}/* [pad1111b] */.padband .padrow{margin-top:0}.padband ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;padding:0;list-style:none}.padband img{display:block;width:100%;height:auto;aspect-ratio:64/43;border-radius:14px;background:#f7c3da;box-shadow:0 0 0 3px #fff,0 5px 0 3px rgba(120,10,70,.18)}.padrow>p.padsub{display:block;margin:-4px 0 14px;font-family:inherit;font-weight:500;font-size:14.5px;line-height:1.45;opacity:.85;text-wrap:balance}@media (min-width:640px){.padband ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}@media (min-width:1024px){.padband{max-width:860px;width:100%;margin-left:auto;margin-right:auto}}
 .pcband{text-align:center}
 .pcband>p{margin:0 0 12px;font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:17px;line-height:1.35;text-wrap:balance}
-.pcband img{display:block;width:100%;height:auto;aspect-ratio:64/43;border-radius:14px;background:#f7c3da;box-shadow:0 0 0 3px #fff,0 5px 0 3px rgba(120,10,70,.18)}
+.pcband img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#f7c3da;box-shadow:0 0 0 3px #fff,0 5px 0 3px rgba(120,10,70,.18)}
 @media (min-width:640px){.sideways{max-width:880px;margin-top:30px}/* [c878] PC: 세로 컷(228px)보다 크게 */.sideways ul,.pcband ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.preget>#bPrePc{grid-column:1/-1;justify-self:center;width:min(100%,290px)}}
 @media (min-width:1024px){.pcband{max-width:860px;width:100%;margin-left:auto;margin-right:auto}}
 @media (min-width:1024px){.preget>#bPrePc{width:100%}}/* [c958] 넓은 화면: 찜하기 단추도 위아래 단추와 같은 폭 */
@@ -730,7 +730,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
   </section>
   <section class="card hl play vsb" id="vsCard" aria-labelledby="vbH"><!-- [vs1118] 실시간 온라인 대전 칸(요청 11-18 20:4x) · 영상 = 옛 대전 칸 hl-vs(6인 대전) · 노트북 JP-랜딩대전영상 새 파일이 오면 여기 영상만 바꿈 -->
     <div class="plg">
-      <div class="hlm vbv"><video id="vsVid" muted loop playsinline preload="none" poster="hl-vs.jpg?v=1111" width="640" height="480" aria-hidden="true" tabindex="-1"><source src="hl-vs.mp4?v=1111" type="video/mp4"></video><span class="hlk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="14" r="7" fill="currentColor"/><path d="M15 9l2.6-2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.6 1.8v4M17.6 3.8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="hVsK">Online battle</span></span></div>
+      <div class="hlm vbv"><img id="vsImg" src="vs-1219.webp?v=1219" width="800" height="600" loading="lazy" decoding="async" alt=""><span class="hlk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="14" r="7" fill="currentColor"/><path d="M15 9l2.6-2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.6 1.8v4M17.6 3.8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i="hVsK">Online battle</span></span></div>
       <div class="pltx"><h2 id="vbH" data-i="vbH">Real-time online battles</h2><p data-i="vbP">Up to 6 players, in 3v3 team battles or free-for-all.</p>
       <ul class="hlc"><li data-i="hVs1">Up to 6 players</li><li data-i="vb3">3v3 teams</li><li data-i="vbF">Free-for-all</li><li data-i="vbR">Open rooms or a room code</li><li data-i="hFree">No purchase needed</li></ul></div>
     </div>
@@ -813,8 +813,8 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
       <section class="card pcband" aria-label="PC"><!-- [c844] PC(Steam) · [c958] 찜하기 링크는 위 사전 예약 칸 단추 하나(CFG.steam) -->
       <p data-i="pcLine">Out now on PC, too, on Steam.</p>
       <ul>
-        <li><img src="pc-en-1.webp?v=1111b" width="960" height="645" loading="lazy" decoding="async" alt="Pop! JellyPangPang on PC: a stage in the lemon soda world" data-pc="1"></li>
-        <li><img src="pc-en-2.webp?v=1111b" width="960" height="645" loading="lazy" decoding="async" alt="On PC too: a boss stage" data-pc="2"></li>
+        <li><img src="land3-1.webp?v=1219" width="960" height="540" loading="lazy" decoding="async" alt="Pop! JellyPangPang on PC: a bomb blast on an ice stage" data-pc="1"></li>
+        <li><img src="land3-2.webp?v=1219" width="960" height="540" loading="lazy" decoding="async" alt="On PC too: a six-player brawl" data-pc="2"></li>
       </ul>
     </section>
       <section class="card padband" aria-label="Controller"><!-- [pad1111b] 스팀 칸 밖 공통 칸 -->
@@ -1214,7 +1214,7 @@ html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .vshead{font-family:"Fred
     lp1216(t);
     var ias = document.querySelectorAll('img[data-ia]');   /* [l1108] 새로 생겼어요 그림 대체 글 */
     for (i = 0; i < ias.length; i++) { var ak = ias[i].getAttribute('data-ia'); ias[i].alt = t[ak] || (T.en[ak] || ''); setSrc(ias[i], 'nw-' + (lang === 'ko' ? 'ko' : 'en') + '-' + ias[i].getAttribute('data-nw') + '.webp'); }
-    for (i = 0; i < pcs.length; i++) { pcs[i].alt = (t.pcAlts && t.pcAlts[i]) || (t.shot + ' ' + (14 + i)); setSrc(pcs[i], 'pc-' + lang + '-' + (i + 1) + '.webp?v=1111b'); }   /* [l1108] 스팀 스크린샷 · 언어마다 */
+    for (i = 0; i < pcs.length; i++) { pcs[i].alt = t.shot + ' ' + (14 + i); setSrc(pcs[i], 'land3-' + (i + 1) + '.webp?v=1219'); }   /* [l1108] 스팀 스크린샷 · 언어마다 */
   }
   (function () {
     var sel = $('lang');
