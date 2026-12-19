@@ -1840,6 +1840,7 @@ addEventListener('resize',q);addEventListener('load',q);if(document.fonts){docum
 #xmb{position:absolute;z-index:14;right:calc(var(--u)*12);top:calc(var(--u)*86 - 22px)}
 html[dir=rtl] #xmb{right:auto;left:calc(var(--u)*12)}
 html[dir=rtl] #n1 .pl.live{left:auto!important;right:calc(var(--u)*12)}
+html:is([lang="ja"],[lang="zh-Hans"],[lang="zh-Hant"]) .sp h2.t{font-family:var(--nf);word-break:normal} /* 새 소식 큰 제목 첫 줄도 둘째 줄과 같은 게임 글꼴 */
 #xmf{position:fixed;z-index:70;left:max(16px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom) + var(--tt-lift,0px));transition:bottom .25s}
 @media (min-width:900px) and (min-height:520px){#xmb,html[dir=rtl] #xmb{width:52px;height:52px;left:auto;right:calc(var(--p)*24);top:calc(var(--p)*108)}}
 </style>
