@@ -857,7 +857,7 @@ html:not([data-v=home]) main{z-index:auto}html:not([data-v=home]) .xsc.xsf{z-ind
       <a class="bdg tt" id="bTap" rel="noopener" hidden aria-label="TapTap"><span class="bx"><img id="imTap" alt="" decoding="async"></span></a><!-- [tt] 요청 11-16 탭탭 단추: 한국어 페이지에는 안 보임 · 스팀과 따로 · CFG.taptap 이 비면 안 보임 -->
       <i class="brk" aria-hidden="true"></i></div></div><!-- [dev1117] .gcol = 큰 단추 하나 + 한 줄 + 작은 배지 줄 · [btn1116] 배지 칸 · .brk 는 순서 정할 때 둘째 배지 뒤로 옮김 -->
     </div><div class="free" data-i="nF">Free to start · No ads</div></div>
-<span class="pl lv live" style="position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*72);z-index:14;font-size:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*12);color:#e0266f"><i></i><span data-i="nL">LIVE ONLINE · UP TO 6</span></span>
+<span class="pl lv live" style="position:absolute;left:calc(var(--u)*12);top:calc(var(--u)*72);z-index:14;font-size:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*12);color:#e0266f"><i></i><span data-i="nL">LIVE ONLINE · UP TO 6</span></span><button type="button" class="xmb" id="xmb" aria-pressed="false" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z" fill="currentColor"/><path d="M16 9.4l5 5.2M21 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z" fill="currentColor"/><path d="M15.3 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 <a class="po" href="#n2" style="left:calc(var(--p)*30);rotate:-2deg;background-image:url(nx/grape2.webp);background-position:50% 45%"><b data-f="1" data-i="nP1">6 jellies. Boom!</b></a><a class="po" href="#n3" style="left:calc(var(--p)*384);top:calc(var(--p)*752);rotate:1deg;background-image:url(nx/popit.webp);background-position:50% 72%"><b data-f="1" data-i="nP2">Poke it. Fling it.</b></a><a class="po" href="#n4" style="left:calc(var(--p)*738);top:calc(var(--p)*748);rotate:-1deg;background-image:url(nx/caps.webp);background-position:50% 40%"><b data-f="1" data-i="nD1">A new twist</b></a><a class="po" href="#n4b" style="left:calc(var(--p)*1092);rotate:2deg;background-image:url(nx/boss.webp);background-position:50% 50%"><b data-f="1" data-i="nD5">Story 50 stages</b></a>
 </div></section>
 <section class="w" id="n2" style="height:calc(var(--u)*790)"><div class="b" style="background:#7cc3ee"><img width="900" height="1350" src="nx/b152.webp" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*540);left:calc(var(--u)*-64);top:calc(var(--u)*-20)"><img width="900" height="1205" src="nx/grape2.webp" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*412);top:calc(var(--u)*104)"><div style="inset:0 0 auto 0;height:calc(var(--u)*200);background:linear-gradient(#5b2aa8 45%,#5b2aa899 75%,#5b2aa800)"></div><div style="inset:auto 0 0 0;height:calc(var(--u)*250);background:linear-gradient(#4a1d9400,#4a1d94f0 55%)"></div></div><svg class="rim" viewBox="0 0 412 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 35C40 11 80 11 120 29S205 49 250 27 340 9 412 33" fill="none" stroke="#fff" stroke-width="11"/></svg>
@@ -1831,6 +1831,100 @@ var c=getComputedStyle(e),z=parseFloat(c.fontSize),i=0;while(i++<12&&e.offsetHei
 function q(){if(!t)t=setTimeout(fit,30)}window.__fit=q;
 new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-v','lang','dir']});
 addEventListener('resize',q);addEventListener('load',q);if(document.fonts){document.fonts.ready.then(q);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',q)}q()})();
+</script>
+<style>/* [xm1219] 첫 화면 크리스마스 음악 단추(#xmb)와, 켜 둔 채 벗어나면 남는 작은 단추(#xmf) */
+.xmb{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:2.5px solid #fff;border-radius:50%;background:#fff;color:#e0266f;cursor:pointer;box-shadow:0 4px 0 rgba(26,11,58,.3),0 6px 14px rgba(26,11,58,.25);-webkit-tap-highlight-color:transparent}
+.xmb[hidden]{display:none}.xmb svg{width:24px;height:24px}.xmb .on{display:none}
+.xmb[aria-pressed="true"]{background:#ffd23f;color:#46206e}.xmb[aria-pressed="true"] .on{display:block}.xmb[aria-pressed="true"] .off{display:none}
+.xmb:active{transform:scale(.94)}.xmb:focus-visible{outline:3px solid #46206e;outline-offset:3px}
+#xmb{position:absolute;z-index:14;right:calc(var(--u)*12);top:calc(var(--u)*86 - 22px)}
+html[dir=rtl] #xmb{right:auto;left:calc(var(--u)*12)}
+html[dir=rtl] #n1 .pl.live{left:auto!important;right:calc(var(--u)*12)}
+#xmf{position:fixed;z-index:70;left:max(16px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom) + var(--tt-lift,0px));transition:bottom .25s}
+@media (min-width:900px) and (min-height:520px){#xmb,html[dir=rtl] #xmb{width:52px;height:52px;left:auto;right:calc(var(--p)*24);top:calc(var(--p)*108)}}
+</style>
+<button type="button" class="xmb" id="xmf" aria-pressed="false" aria-label="Turn sound on" hidden><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z" fill="currentColor"/><path d="M16 9.4l5 5.2M21 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z" fill="currentColor"/><path d="M15.3 9.2a4 4 0 0 1 0 5.6M17.9 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<script>/* [xm1219] 게임에 든 크리스마스 곡(xmas-loop.mp3 · 91.2초 고리). 처음엔 꺼짐, 누른 뒤에만 곡을 받는다. 화면을 벗어나면 멈췄다가 돌아오면 이어지고, 소리 나는 영상이 도는 동안은 쉰다.
+   아이폰·아이패드는 무음 스위치가 웹 오디오를 막아 audioSession 'playback'(사파리 16.4+)을 걸고, 그게 없으면 <audio loop> 로 낸다. */
+(function () {
+  try {
+    var b = document.getElementById('xmb'), f = document.getElementById('xmf'), de = document.documentElement;
+    if (!b || !f) return;
+    var SRC = 'xmas-loop.mp3?v=1207x', LEAD = 0.5, LEN = 91.2, VOL = 0.8;
+    var L = { 'en': ['Turn sound on', 'Turn sound off'], 'ko': ['소리 켜기', '소리 끄기'], 'ja': ['サウンドをオンにする', 'サウンドをオフにする'], 'zh-Hant': ['開啟聲音', '關閉聲音'], 'zh-Hans': ['打开声音', '关闭声音'], 'ru': ['Включить звук', 'Выключить звук'], 'ar': ['تشغيل الصوت', 'إيقاف الصوت'], 'es': ['Activar sonido', 'Desactivar sonido'], 'fr': ['Activer le son', 'Couper le son'], 'it': ['Attiva audio', 'Disattiva audio'], 'de': ['Ton einschalten', 'Ton ausschalten'], 'pt': ['Ativar som', 'Desativar som'], 'tr': ['Sesi aç', 'Sesi kapat'] };
+    var AC = window.AudioContext || window.webkitAudioContext, sess = navigator.audioSession && 'type' in navigator.audioSession ? navigator.audioSession : null;
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var want = false, ctx = null, gain = null, buf = null, node = null, el = null, loading = false, useEl = !AC || (ios && !sess), seen = true, loud = [];
+    var paint = function () {
+      var t = L[de.lang] || L.en;
+      [b, f].forEach(function (x) { x.setAttribute('aria-pressed', want ? 'true' : 'false'); x.setAttribute('aria-label', t[want ? 1 : 0]); });
+      f.hidden = !(want && !seen);
+    };
+    var held = function () {
+      loud = loud.filter(function (v) { return !v.paused && !v.ended && !v.muted && v.volume > 0; });
+      return document.hidden || loud.length > 0;
+    };
+    var start = function () {
+      if (node || !buf) return;
+      node = ctx.createBufferSource(); node.buffer = buf; node.loop = true; node.loopStart = LEAD; node.loopEnd = LEAD + LEN; node.connect(gain); node.start(0, LEAD);
+    };
+    var off = function () {
+      want = false;
+      if (node) { try { node.stop(); node.disconnect(); } catch (e) {} node = null; }
+      if (el) el.pause();
+      if (ctx) ctx.suspend();
+      if (sess) sess.type = 'auto';
+      paint();
+    };
+    var apply = function () {
+      if (!want) return;
+      var h = held();
+      if (useEl) {
+        if (!el) { el = new Audio(SRC); el.loop = true; el.volume = VOL; }
+        if (h) el.pause(); else if (el.paused) { var p = el.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') off(); }); }
+        return;
+      }
+      if (h) { ctx.suspend(); return; }
+      if (ctx.state !== 'running') ctx.resume();
+      if (buf) return start();
+      if (loading) return;
+      loading = true;
+      fetch(SRC).then(function (r) { if (!r.ok) throw new Error('xm ' + r.status); return r.arrayBuffer(); })
+        .then(function (a) { return new Promise(function (ok, no) { ctx.decodeAudioData(a, ok, no); }); })
+        .then(function (d) { loading = false; buf = d; if (want) start(); })
+        .catch(function (e) { loading = false; useEl = true; if (window.console) console.warn(e); apply(); });
+    };
+    var on = function () {
+      want = true;
+      if (sess) sess.type = 'playback';
+      if (!useEl && !ctx) { try { ctx = new AC(); gain = ctx.createGain(); gain.gain.value = VOL; gain.connect(ctx.destination); } catch (e) { useEl = true; } }
+      if (!useEl && !held()) ctx.resume();
+      paint(); apply();
+    };
+    b.addEventListener('click', function () { if (want) off(); else on(); });
+    f.addEventListener('click', off);
+    ['play', 'playing', 'volumechange', 'pause', 'ended', 'emptied'].forEach(function (n) {
+      document.addEventListener(n, function (e) {
+        var v = e.target; if (!v || v.tagName !== 'VIDEO') return;
+        if (!v.paused && !v.muted && v.volume > 0 && loud.indexOf(v) < 0) loud.push(v);
+        apply();
+      }, true);
+    });
+    document.addEventListener('visibilitychange', apply);
+    addEventListener('pageshow', apply);
+    document.addEventListener('pointerup', function (e) { if (want && ctx && ctx.state !== 'running' && !b.contains(e.target) && !f.contains(e.target)) apply(); }, true);
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; paint(); }, { rootMargin: '-60px 0px 0px 0px' }).observe(b);
+    var lift = function () {
+      var st = document.querySelector('.stick'), n = 0;
+      if (st && !st.classList.contains('off')) { var r = st.getBoundingClientRect(); if (r.height > 0 && r.top < innerHeight) n = Math.round(innerHeight - r.top); }
+      f.style.setProperty('--tt-lift', n + 'px');
+    };
+    addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift);
+    if (window.MutationObserver) new MutationObserver(paint).observe(de, { attributes: true, attributeFilter: ['lang'] });
+    window.__xm = function () { return { want: want, ctx: ctx, gain: gain, node: node, el: el, state: ctx ? ctx.state : '' }; };
+    paint();
+  } catch (e) { if (window.console) console.warn(e); }
+})();
 </script>
 </body>
 </html>
